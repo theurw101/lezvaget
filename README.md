@@ -11,7 +11,9 @@ Early scaffold. Currently working:
 - `SpellChecker` service wrapping Hunspell via `ffi-hunspell`, using the vendored
   `hy_AM` (Eastern Armenian) dictionary
 
-Not yet built: web UI, conjugation engine, custom-word extension table.
+- Minimal web UI: spell checker (`/`) and present-tense conjugator (`/conjugation`)
+
+Not yet built: custom-word extension table.
 
 ## Built with
 
@@ -36,9 +38,18 @@ Docker
 docker compose run --rm -- web
 # inside container:
 bundle install
-bin/rails db:create db:migrate
+bin/rails db:create db:migrate db:seed
 bin/rails console
 ```
+
+## Web UI
+
+```bash
+docker compose run --rm --service-ports web bin/rails server -b 0.0.0.0
+```
+
+Open http://localhost:3000. The conjugator only knows verbs in the `lemmas` table
+(`db:seed` adds գրել and խաղալ).
 
 ## Spellchecker
 
@@ -60,7 +71,8 @@ Conjugator.new.present_tense(Lemma.find_by(word: "խաղալ"))
 
 ## TODO
 
-- [ ] Web UI for pasting text and highlighting misspelled words
+- [X] Web UI for pasting text and highlighting misspelled words
+- [ ] Strip punctuation in `SpellChecker#check_text` (`Բարև,` is flagged today)
 - [ ] `CustomWord` model for user-added proper nouns/names
 - [X] `Conjugator` service for generating verb paradigms
 - [ ] Rule-based guessing for regular verbs (`def guess_class(word)`), 
