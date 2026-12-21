@@ -1,0 +1,15 @@
+<h1>Spell checker</h1>
+
+<%= form_with url: spell_check_path do |f| %>
+  <%= f.text_area :text, value: @text, rows: 8, cols: 60, lang: "hy" %>
+  <p><%= f.submit "Check" %></p>
+<% end %>
+
+<% if @results %>
+  <p lang="hy">
+    <% @results.each do |r| %>
+      <% if r[:valid] %><%= r[:word] %><% else %><mark><%= r[:word] %></mark><% end %>
+    <% end %>
+  </p>
+  <p><%= @results.count { |r| !r[:valid] } %> misspelled</p>
+<% end %>

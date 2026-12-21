@@ -1,0 +1,17 @@
+<h1>Conjugator</h1>
+
+<%= form_with url: conjugation_path, method: :get do |f| %>
+  <%= f.text_field :verb, value: @verb, lang: "hy" %>
+  <%= f.submit "Conjugate", name: nil %>
+<% end %>
+
+<% if @error %>
+  <p><%= @error %></p>
+<% elsif @forms %>
+  <h2>Present tense</h2>
+  <table lang="hy">
+    <% @forms.each do |person, form| %>
+      <tr><th><%= person.to_s.humanize %></th><td><%= form %></td></tr>
+    <% end %>
+  </table>
+<% end %>
