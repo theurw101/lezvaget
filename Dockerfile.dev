@@ -2,7 +2,7 @@
 # Development image only. For production, use the root Dockerfile.
 # Not optimized for size or security hardening — just for local setup and iteration.
 
-ARG RUBY_VERSION=3.4.10
+ARG RUBY_VERSION=3.4.13
 FROM docker.io/library/ruby:${RUBY_VERSION}-slim
 
 WORKDIR /rails
